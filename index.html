@@ -134,6 +134,81 @@ main{max-width:1500px;margin:auto}
 }
 </style>
 
+<style id="responsive-device-refinements">
+/* Ajustes finais de responsividade: desktop, notebooks, tablets e celulares */
+:root { color-scheme: dark; }
+html, body { width: 100%; min-width: 320px; overflow-x: hidden; }
+body { -webkit-text-size-adjust: 100%; }
+img, svg, video, canvas, iframe { max-width: 100%; }
+.app, .content, .page, main, .card, .solar-card, .routing-card,
+.grid, .layout, .bottom-grid, .sim-grid, .solar-intro, .solar-gallery,
+.infra, .contact, .hero { min-width: 0; }
+button, select, input, textarea { max-width: 100%; }
+button { min-height: 40px; touch-action: manipulation; }
+.table-wrap, .table-responsive { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+/* Notebooks e tablets em orientação paisagem */
+@media (min-width: 701px) and (max-width: 1100px) {
+  .app { grid-template-columns: 76px minmax(0, 1fr); }
+  .side { padding-inline: 8px; }
+  .side .logo, .side small, .side .sim { display: none; }
+  .side a { justify-content: center; padding-inline: 8px; }
+  .side a b { display: none; }
+  main { padding-left: clamp(14px, 2.5vw, 28px); padding-right: clamp(14px, 2.5vw, 28px); }
+  .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rooms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .solar-grid, .routing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .layout, .bottom-grid, .sim-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero img { max-height: 280px; }
+}
+
+/* Tablets em orientação retrato e celulares */
+@media (max-width: 700px) {
+  .app { display: block; }
+  .content { width: 100%; min-width: 0; padding-bottom: calc(78px + env(safe-area-inset-bottom)); }
+  .side { width: 100%; }
+  header { align-items: flex-start; }
+  .header-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  .header-actions button { width: 100%; min-width: 0; }
+  .header-actions .primary { grid-column: 1 / -1; }
+  .solar-grid, .routing-grid, .solar-gallery, .solar-intro,
+  .layout, .bottom-grid, .sim-grid, .contact { grid-template-columns: minmax(0, 1fr); }
+  .solar-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .routing-image-wrap { min-height: 0; }
+  .routing-image-wrap img { height: auto; max-height: 70vh; }
+  .hero img { height: clamp(180px, 48vw, 270px); }
+  .hero > div { padding: 16px; }
+  .chart, .weekly { max-width: 100%; }
+  .notice { align-items: flex-start; }
+  .side a { min-width: 0; }
+  .side a b { white-space: nowrap; }
+}
+
+/* Celulares estreitos */
+@media (max-width: 390px) {
+  header { padding: 13px 12px; }
+  .brand { gap: 9px; }
+  .eyebrow { font-size: 9px; letter-spacing: .1em; }
+  .sub { font-size: 11px; }
+  main { padding-left: 10px !important; padding-right: 10px !important; }
+  .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .metric-value { font-size: clamp(20px, 7vw, 25px); }
+  .card { padding: 11px; }
+  .solar-stats { grid-template-columns: minmax(0, 1fr); }
+  .header-actions { grid-template-columns: minmax(0, 1fr); }
+  .header-actions .primary { grid-column: auto; }
+  .side a { font-size: 10px; }
+  .side a span { font-size: 16px; }
+  .side a b { font-size: 9px; }
+}
+
+/* Celular/tablet na horizontal: evita cortes e mantém navegação acessível */
+@media (max-width: 900px) and (orientation: landscape) {
+  .side { padding-top: 4px; padding-bottom: calc(4px + env(safe-area-inset-bottom)); }
+  .side a { min-height: 46px; }
+  .content { padding-bottom: 66px; }
+}
+</style>
 </head>
 <body>
 <div class="app"><aside class="side"><div class="logo">IFCE<i>●</i>Energia</div><small>Navegação</small><a href="#ifce" data-nav="ifce"><span>📊</span><b>Painel</b></a><a href="#solar" data-nav="solar"><span>🔌</span><b>Usinas</b></a><a href="#importancia" data-nav="importancia"><span>💡</span><b>Importância</b></a><a href="#empresa" data-nav="empresa"><span>🏭</span><b>Empresa</b></a><a href="#casa" data-nav="casa"><span>🏠</span><b>Residência</b></a><a href="#heliar" data-nav="heliar"><span>☀️</span><b>Heliar</b></a><div class="sim">Modo demonstração<br>Todos os dados são simulados</div></aside><div class="content"><div class="page" id="p-ifce"><main style="padding:20px clamp(14px,4vw,46px) 40px"><header>
